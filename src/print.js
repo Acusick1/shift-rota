@@ -1,0 +1,31 @@
+import { DAYS } from './days.js';
+import { coverHours } from './hours.js';
+import { shortRest } from './rest.js';
+
+const line = (slot) =>
+  `  ${slot.label.padEnd(8)} ${slot.start}-${slot.end}  ${slot.people.join(', ') || '(nobody)'}`;
+
+export const printRota = ({ rota, gaps }) => {
+  const out = [];
+
+  for (const day of DAYS) {
+    const today = rota.filter((s) => s.day === day);
+    if (today.length === 0) continue;
+    out.push(day, ...today.map(line));
+  }
+
+  out.push('', `Hours covered: ${coverHours(rota)}`);
+
+  if (gaps.length > 0) {
+    out.push('', 'Unfilled:');
+    out.push(...gaps.map((g) => `  ${g.day} ${g.label}: ${g.short} short`));
+  }
+
+  const tired = shortRest(rota);
+  if (tired.length > 0) {
+    out.push('', 'Short rest:');
+    out.push(...tired.map((t) => `  ${t.name} before ${t.day} ${t.label} (${t.rest}h)`));
+  }
+
+  return out.join('\n');
+};
