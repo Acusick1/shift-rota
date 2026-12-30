@@ -52,3 +52,11 @@ test('printout lists each person with their hours, after the hours covered', () 
   const text = printRota(assign(people, slots), people);
   assert.match(text, /Hours covered: 19\.5\n\nHours per person:\n  Asha +11\.5\n  Ben +8\n  Cleo +0(\n|$)/);
 });
+
+test("a night shift past midnight counts in full towards the person's hours", () => {
+  const { people, slots } = readWeek({
+    staff: [{ name: 'Asha' }],
+    shifts: [{ day: 'Fri', label: 'Night', start: '22:00', end: '06:00' }],
+  });
+  assert.match(printRota(assign(people, slots), people), /\n {2}Asha +8$/);
+});
