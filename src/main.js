@@ -10,4 +10,4 @@ if (!path) {
 }
 
 const { people, slots } = readWeek(JSON.parse(readFileSync(path, 'utf8')));
-console.log(printRota(assign(people, slots)));
+console.log(printRota(assign(people, slots), people));
