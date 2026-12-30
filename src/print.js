@@ -2,6 +2,8 @@ import { DAYS } from './days.js';
 import { coverHours, personHours } from './hours.js';
 import { shortRest } from './rest.js';
 
+const MAX_WEEK_HOURS = 40;
+
 const line = (slot) =>
   `  ${slot.label.padEnd(8)} ${slot.start}-${slot.end}  ${slot.people.join(', ') || '(nobody)'}`;
 
@@ -20,7 +22,11 @@ export const printRota = ({ rota, gaps }, people) => {
   if (totals.length > 0) {
     const width = Math.max(...totals.map((t) => t.name.length));
     out.push('', 'Hours per person:');
-    out.push(...totals.map((t) => `  ${t.name.padEnd(width)}  ${t.hours}`));
+    out.push(
+      ...totals.map((t) =>
+        `  ${t.name.padEnd(width)}  ${t.hours}${t.hours > MAX_WEEK_HOURS ? `  (over ${MAX_WEEK_HOURS})` : ''}`,
+      ),
+    );
   }
 
   if (gaps.length > 0) {

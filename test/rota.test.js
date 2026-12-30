@@ -68,3 +68,18 @@ test('per-person hours are rounded to two decimal places', () => {
   });
   assert.match(printRota(assign(people, slots), people), /\n {2}Asha +0\.33$/);
 });
+
+test('anyone over 40 hours is marked in the per-person lines, but exactly 40 is not', () => {
+  const weekday = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+  const { people, slots } = readWeek({
+    staff: [{ name: 'Asha', off: ['Sat', 'Sun'] }, { name: 'Ben', off: weekday }],
+    shifts: [
+      ...weekday.map((day) => ({ day, label: 'Long', start: '08:00', end: '17:00' })),
+      { day: 'Sat', label: 'Double', start: '04:00', end: '00:00' },
+      { day: 'Sun', label: 'Double', start: '04:00', end: '00:00' },
+    ],
+  });
+  const text = printRota(assign(people, slots), people);
+  assert.match(text, /\n {2}Asha +45 +\(over 40\)\n/);
+  assert.match(text, /\n {2}Ben +40\n/);
+});
