@@ -11,3 +11,12 @@ export const shiftHours = ({ start, end }) => {
 
 export const coverHours = (rota) =>
   rota.reduce((sum, slot) => sum + shiftHours(slot) * slot.people.length, 0);
+
+// Everyone on the staff list, in staff order, including those with no shifts.
+export const personHours = (people, rota) => {
+  const totals = new Map(people.map((p) => [p.name, 0]));
+  for (const slot of rota) {
+    for (const name of slot.people) totals.set(name, (totals.get(name) ?? 0) + shiftHours(slot));
+  }
+  return [...totals].map(([name, hours]) => ({ name, hours }));
+};

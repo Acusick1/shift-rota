@@ -39,3 +39,16 @@ test('printout lists each day and the hours covered', () => {
 test('rejects an unknown day', () => {
   assert.throws(() => readWeek({ staff: [{ name: 'Asha', off: ['Funday'] }] }), /unknown day/);
 });
+
+test('printout lists each person with their hours, after the hours covered', () => {
+  const { people, slots } = readWeek({
+    staff: [{ name: 'Asha' }, { name: 'Ben', max: 1 }, { name: 'Cleo', off: ['Mon', 'Tue', 'Wed'] }],
+    shifts: [
+      { day: 'Mon', label: 'Early', start: '07:00', end: '15:00' },
+      { day: 'Tue', label: 'Early', start: '07:00', end: '15:00' },
+      { day: 'Wed', label: 'Short', start: '09:00', end: '12:30' },
+    ],
+  });
+  const text = printRota(assign(people, slots), people);
+  assert.match(text, /Hours covered: 19\.5\n\nHours per person:\n  Asha +11\.5\n  Ben +8\n  Cleo +0(\n|$)/);
+});

@@ -1,11 +1,11 @@
 import { DAYS } from './days.js';
-import { coverHours } from './hours.js';
+import { coverHours, personHours } from './hours.js';
 import { shortRest } from './rest.js';
 
 const line = (slot) =>
   `  ${slot.label.padEnd(8)} ${slot.start}-${slot.end}  ${slot.people.join(', ') || '(nobody)'}`;
 
-export const printRota = ({ rota, gaps }) => {
+export const printRota = ({ rota, gaps }, people = []) => {
   const out = [];
 
   for (const day of DAYS) {
@@ -15,6 +15,13 @@ export const printRota = ({ rota, gaps }) => {
   }
 
   out.push('', `Hours covered: ${coverHours(rota)}`);
+
+  const totals = personHours(people, rota);
+  if (totals.length > 0) {
+    const width = Math.max(...totals.map((t) => t.name.length));
+    out.push('', 'Hours per person:');
+    out.push(...totals.map((t) => `  ${t.name.padEnd(width)}  ${t.hours}`));
+  }
 
   if (gaps.length > 0) {
     out.push('', 'Unfilled:');
