@@ -1,0 +1,13 @@
+{
+  "staff": [
+    { "name": "Asha", "off": ["Sun"] },
+    { "name": "Ben", "off": ["Mon", "Tue"], "max": 4 },
+    { "name": "Cleo", "max": 3 }
+  ],
+  "shifts": [
+    { "day": "Mon", "label": "Early", "start": "07:00", "end": "15:00", "need": 2 },
+    { "day": "Mon", "label": "Late", "start": "14:00", "end": "22:00" },
+    { "day": "Fri", "label": "Night", "start": "22:00", "end": "06:00" },
+    { "day": "Sat", "label": "Early", "start": "08:00", "end": "14:00", "need": 2 }
+  ]
+}
