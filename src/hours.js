@@ -16,7 +16,7 @@ export const coverHours = (rota) =>
 export const personHours = (people, rota) => {
   const totals = new Map(people.map((p) => [p.name, 0]));
   for (const slot of rota) {
-    for (const name of slot.people) totals.set(name, (totals.get(name) ?? 0) + shiftHours(slot));
+    for (const name of slot.people) totals.set(name, totals.get(name) + shiftHours(slot));
   }
-  return [...totals].map(([name, hours]) => ({ name, hours }));
+  return [...totals].map(([name, hours]) => ({ name, hours: Math.round(hours * 100) / 100 }));
 };

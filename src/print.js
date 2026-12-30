@@ -5,7 +5,7 @@ import { shortRest } from './rest.js';
 const line = (slot) =>
   `  ${slot.label.padEnd(8)} ${slot.start}-${slot.end}  ${slot.people.join(', ') || '(nobody)'}`;
 
-export const printRota = ({ rota, gaps }, people = []) => {
+export const printRota = ({ rota, gaps }, people) => {
   const out = [];
 
   for (const day of DAYS) {
